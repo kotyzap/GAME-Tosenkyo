@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>投扇興 Tōsenkyō · 芸者の扇投げ遊びを3Dで</title>
+<meta name="description" content="投扇興(とうせんきょう)。開いた扇を投げて、枕の上の蝶を落とす。浅草のお座敷に伝わる江戸時代の遊びを、無料の3Dブラウザゲームで。tosenkyo.4xs.dev">
+<meta name="author" content="Pavel Kotyza">
+<meta property="og:title" content="投扇興 Tōsenkyō · 芸者の扇投げ遊びを3Dで">
+<meta property="og:description" content="扇を投げて、枕の蝶を落とそう。10投、3つの舞台、世界トップ10。">
+<meta property="og:image" content="https://kotyzap.github.io/GAME-Tosenkyo/img/plus10.jpg">
+<meta property="og:url" content="https://kotyzap.github.io/GAME-Tosenkyo/ja/">
+<link rel="canonical" href="https://kotyzap.github.io/GAME-Tosenkyo/ja/">
+<link rel="alternate" hreflang="en" href="https://kotyzap.github.io/GAME-Tosenkyo/">
+<link rel="alternate" hreflang="cs" href="https://kotyzap.github.io/GAME-Tosenkyo/cs/">
+<link rel="alternate" hreflang="ja" href="https://kotyzap.github.io/GAME-Tosenkyo/ja/">
+<link rel="alternate" hreflang="x-default" href="https://kotyzap.github.io/GAME-Tosenkyo/">
+<link rel="apple-touch-icon" href="../img/icon-180.png">
+<link rel="icon" href="../img/icon-180.png">
+<meta name="theme-color" content="#f7f2e8">
+<script>
+try{var t=localStorage.getItem('tosenkyo-docs-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}
+</script>
+<style>
+:root{
+  --bg:#f7f2e8; --paper:#fffdf8; --ink:#2a1d17; --muted:#6b5a4e; --line:#e3d8c6;
+  --accent:#b5201e; --accent-ink:#fff; --shadow:0 10px 30px rgba(42,29,23,.12);
+  --display:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --body:system-ui,-apple-system,"Segoe UI",Inter,Roboto,sans-serif;
+}
+[data-theme="dark"]{
+  --bg:#15110f; --paper:#1f1a17; --ink:#f3ece0; --muted:#b5a596; --line:#3a312b;
+  --accent:#ff5a4c; --shadow:0 10px 30px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);transition:background .2s,color .2s}
+a{color:var(--accent)}
+img{display:block;max-width:100%}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;height:58px}
+.logo{font-family:var(--display);font-weight:700;font-size:20px;color:var(--ink);text-decoration:none}
+.logo span{color:var(--accent);margin-left:6px;font-size:16px}
+nav{margin-left:auto;display:flex;gap:18px}
+nav a{color:var(--muted);text-decoration:none;font-size:15px}
+nav a:hover{color:var(--ink)}
+nav a.navplay{color:var(--accent);font-weight:700}
+#themeBtn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:99px;padding:6px 14px;font:600 14px var(--body);cursor:pointer;min-height:36px}
+@media (max-width:640px){nav{display:none}#themeBtn{margin-left:auto}}
+.hero{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center;padding:56px 0 40px}
+.kicker{font-family:var(--display);font-size:28px;color:var(--accent);letter-spacing:.2em}
+h1{font-family:var(--display);font-size:clamp(40px,6vw,64px);line-height:1.05;margin:10px 0 16px}
+h1 small{display:block;font-size:.45em;color:var(--muted);margin-top:8px}
+h2{font-family:var(--display);font-size:34px;margin:0 0 12px}
+h3{margin:0 0 6px;font-size:18px}
+.lead{font-size:19px;color:var(--muted);max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{color:var(--accent)}
+section{padding:48px 0;border-top:1px solid var(--line)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
+.card .num{font-family:var(--display);font-size:40px;line-height:1;color:var(--accent)}
+.wide{border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+.shot{margin:0}
+.shot figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+table{width:100%;border-collapse:collapse}
+td{padding:8px 0;border-top:1px solid var(--line)}
+td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+footer{padding:28px 0 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media (max-width:820px){.hero,.two{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}}
+/* Same lettering as the game and Konpira: "Gang of Three" by Vic Fieger (freeware), with Ō ō drawn in. Kanji fall back. */
+@font-face{font-family:"Gang of Three";src:url("../fonts/gang-of-three.ttf") format("truetype");font-display:swap}
+:root{--samurai:"Gang of Three","Hiragino Mincho ProN","Yu Mincho",serif}
+.lang{display:flex;gap:2px;font-size:14px}
+.lang a{padding:4px 7px;border-radius:6px;color:var(--muted);text-decoration:none;font-weight:600}
+.lang a:hover{color:var(--ink)}
+.lang a[aria-current]{color:var(--accent-ink);background:var(--accent)}
+@media (max-width:640px){.lang{margin-left:auto}#themeBtn{margin-left:8px}}
+.logo,h1,h2,h3,.btn,nav a,#themeBtn,.card .num{font-family:var(--samurai);font-weight:400;letter-spacing:.02em}
+#a2hs{--kp-w:260px;margin-top:28px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#">投扇興<span>Tōsenkyō</span></a>
+  <nav><a href="#play">遊び方</a><a href="#places">舞台</a><a href="#scoring">点数</a><a class="navplay" href="https://tosenkyo.4xs.dev">遊ぶ</a></nav>
+  <div class="lang"><a href="../" hreflang="en" lang="en">EN</a><a href="../cs/" hreflang="cs" lang="cs">CS</a><a href="" hreflang="ja" lang="ja" aria-current="page">JA</a></div>
+  <button id="themeBtn" type="button" aria-label="テーマ切替">夜</button>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <div class="kicker" aria-hidden="true">扇 · 蝶 · 枕</div>
+    <h1>Tōsenkyō<small>芸者の扇投げ遊びを3Dで</small></h1>
+    <p class="lead">畳に座り、扇を開いて、木の台に立つ小さな的へ下手から投げます。的を落とし、扇を台に乗せれば、芸者さんが拍手。10投、扇はひとつ。</p>
+    <div class="cta">
+      <a class="btn primary" href="https://tosenkyo.4xs.dev">遊 無料で遊ぶ</a>
+      <a class="btn ghost" href="#play">遊び方</a>
+    </div>
+    <p style="font-size:14px;color:var(--muted);margin-top:14px">スマホ、タブレット、パソコンで。インストール不要、アカウント不要。</p>
+  </div>
+  <div class="wide"><img src="../img/plus10.jpg" alt="お座敷:赤い毛氈の上、扇が枕に寄りかかる。+10点"></div>
+</div>
+
+<section id="game"><div class="wrap two">
+  <div>
+    <h2>投扇興とは</h2>
+    <p>投扇興(とうせんきょう)は江戸時代に生まれたお座敷遊びです。今も東京・浅草のお座敷で、芸者さんとお客さんが向かい合って楽しんでいます。</p>
+    <p>的は<b>枕</b>と呼ばれる木の台に立つ<b>蝶</b>。開いた<b>扇</b>を下手で投げ、扇・蝶・枕がどう落ち着いたかで点が決まります。本来は源氏物語の帖にちなんだ54の「銘」がありますが、このゲームではシンプルにしています。</p>
+  </div>
+  <figure class="shot wide"><img src="../img/sunset.jpg" alt="夕暮れのお座敷:開いた扇が枕の上に乗り、長い影が毛氈に伸びる"></figure>
+</div></section>
+
+<section id="play"><div class="wrap">
+  <h2>遊び方</h2>
+  <div class="grid3">
+    <div class="card"><div class="num">1</div><h3>上へドラッグ</h3><p>扇に指(またはマウス)を置き、枕の方へ上にドラッグ。</p></div>
+    <div class="card"><div class="num">2</div><h3>指を離す</h3><p>離すと投げます。長くドラッグするほど強く、ドラッグの向きで狙いが決まります。</p></div>
+    <div class="card"><div class="num">3</div><h3>行方を見守る</h3><p>扇はひらひら舞い、当たり、滑ります。すべてリアルタイムの3D物理演算なので、同じ一投は二度とありません。</p></div>
+  </div>
+</div></section>
+
+<section id="places"><div class="wrap">
+  <h2>3つの舞台、4つの時間</h2>
+  <p><b>京都のお茶屋</b>、<b>富士山</b>を望む縁側、<b>沖縄</b>の入り江。朝、昼、夕暮れ、夜から選べます。舞台ごとに音楽も変わります。</p>
+  <div class="grid3" style="margin-top:18px">
+    <figure class="shot"><img class="wide" src="../img/plus5.jpg" alt="蝶が扇の上に乗る。+5点"><figcaption>蝶が扇に乗る:+5</figcaption></figure>
+    <figure class="shot"><img class="wide" src="../img/plus1.jpg" alt="蝶が落ちる。+1点"><figcaption>蝶が落ちる:+1</figcaption></figure>
+    <figure class="shot"><img class="wide" src="../img/night.jpg" alt="夜のお座敷:扇が枕に掛かる"><figcaption>夜、扇が枕に:+10</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="scoring"><div class="wrap two">
+  <div>
+    <h2>点数</h2>
+    <table>
+      <tr><td>扇が枕に乗り、蝶が落ちる</td><td>+10</td></tr>
+      <tr><td>蝶が扇の上に乗る</td><td>+5</td></tr>
+      <tr><td>蝶が落ちる</td><td>+1</td></tr>
+      <tr><td>空振り</td><td>0</td></tr>
+      <tr><td>枕に当たるが、蝶は残る</td><td>−1</td></tr>
+      <tr><td>枕が倒れる</td><td>−2</td></tr>
+    </table>
+  </div>
+  <div>
+    <h2>世界トップ10</h2>
+    <p>10投のあと、アルファベット3文字でスコアに署名。アカウントもメールも不要です。登録できるのはプラスの点数だけで、ゲームで出せない結果はサーバーが受け付けません。</p>
+  </div>
+</div></section>
+
+<section id="fullscreen"><div class="wrap">
+  <h2>全画面で遊ぶ</h2>
+  <p class="lead">スマホではゲームをホーム画面に追加しましょう。ブラウザのバーなしで、アプリのように開きます。</p>
+  <div id="a2hs"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>お座敷遊びをもっと</h2>
+  <p>手遊びの<a href="https://konpira.4xs.dev">金毘羅船々</a>、<a href="https://daruma.4xs.dev">だるま落とし</a>、屏風の陰で遊ぶ<a href="https://tora.4xs.dev">とらとら</a>。4XSのゲーム一覧:<a href="https://games.4xs.dev">games.4xs.dev</a></p>
+  <p>楽しめましたか?<a href="https://ko-fi.com/pavelk">Ko-fiで芸者さんにお茶を一杯</a>。</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">© 2026 Pavel Kotyza &lt;kotyza@gmail.com&gt; · <a href="https://4xs.dev">4xs.dev</a> · All rights reserved</div></footer>
+<script>
+(function(){var b=document.getElementById('themeBtn'),r=document.documentElement;
+function set(t){r.setAttribute('data-theme',t);b.textContent=t==='dark'?'昼':'夜';try{localStorage.setItem('tosenkyo-docs-theme',t);}catch(e){}}
+set(r.getAttribute('data-theme')||'light');b.onclick=function(){set(r.getAttribute('data-theme')==='dark'?'light':'dark');};})();
+</script>
+<script src="../a2hs.js"></script>
+<script>
+KonpiraA2HS(document.getElementById('a2hs'),{lang:'ja',wide:true,platform:/Android/.test(navigator.userAgent)?'android':'ios',icon:'../img/icon-180.png',page:'../img/plus10.jpg'});
+</script>
+</body>
+</html>

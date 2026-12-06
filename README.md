@@ -71,7 +71,7 @@ refuses results the game cannot produce.
 ## About this repository
 
 This repo holds the public website for Tōsenkyō (the `docs/` folder, served on
-[GitHub Pages](https://kotyzap.github.io/GAME-Tosenkyo/)). The game's source code is not published here.
+[GitHub Pages](https://kotyzap.github.io/GAME-Tosenkyo/)) in English, [Czech](https://kotyzap.github.io/GAME-Tosenkyo/cs/) and [Japanese](https://kotyzap.github.io/GAME-Tosenkyo/ja/). The game's source code is not published here.
 Found a bug or have an idea? [Open an issue](../../issues).
 
 More from the same tea house: [Konpira Fune Fune](https://github.com/kotyzap/GAME-Konpira) ·
